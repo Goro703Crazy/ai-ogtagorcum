@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 18% 11%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 18% 11%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 185 80% 55%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 200 20% 90%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 185 80% 55%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 185 80% 55%;
+
+    --radius: 0.75rem;
+
+    --slide-glow: 185 90% 60%;
+    --slide-dim: 220 15% 30%;
+
+    --sidebar-background: 220 18% 9%;
+    --sidebar-foreground: 200 20% 90%;
+    --sidebar-primary: 185 80% 55%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 200 20% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 185 80% 55%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Slide scaling */
+.slide-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide-wrapper {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  left: 50%;
+  top: 50%;
+  margin-left: -960px;
+  margin-top: -540px;
+  transform-origin: center center;
+}
+
+/* Slide content font scaling */
+.slide-content {
+  font-family: var(--font-body);
+}
+
+.slide-content h1,
+.slide-content h2,
+.slide-content h3 {
+  font-family: var(--font-display);
+}
+
+/* Navigation dots */
+.nav-dot {
+  transition: all 0.3s ease;
+}
+
+.nav-dot.active {
+  background: hsl(var(--primary));
+  box-shadow: 0 0 12px hsl(var(--slide-glow) / 0.6);
+  transform: scale(1.3);
+}
+
+/* Slide transitions */
+.slide-enter {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.6s ease-out 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.6s ease-out 0.2s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 0.6s ease-out 0.3s both;
+}
+
+.animate-fade-up-delay-4 {
+  animation: fadeUp 0.6s ease-out 0.4s both;
+}
